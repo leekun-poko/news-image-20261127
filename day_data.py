@@ -46,11 +46,11 @@ FEATURED = [
     dict(no=1, region="AM", scene="storm", lat=40.7, lon=-74.0,
          credit="AP / BBC",
          headline="Thanksgiving storm: US East Coast cleans up, power returning",
-         text="On Friday the East Coast was still drying out: hundreds of "
-              "thousands of homes had no power while crews re-strung lines "
-              "the storm had brought down, roads were flooded and trees "
-              "lay across streets. New York's parade, held two days late, "
-              "left its marching bands finding beds for extra nights."),
+         text="Hundreds of thousands of homes were still without power on "
+              "Friday while crews re-strung lines the storm had brought "
+              "down; roads were flooded and trees lay across streets. "
+              "New York's parade, held two days late, left marching "
+              "bands scrambling for beds."),
     dict(no=2, region="EU", scene="interview", lat=50.4, lon=30.5,
          credit="BBC / AP",
          headline="Zelensky: Trump calling Putin a 'friend' is 'strange'",
@@ -65,8 +65,8 @@ FEATURED = [
          text="Washington's fresh case for tariffs drew a joint pushback "
               "from China, Japan and other partners. The 14 economies in "
               "its sights account for about half of world output between "
-              "them, and the row lands in the same week as a fourth "
-              "straight widening of the US goods trade gap."),
+              "them, as the US goods trade gap widened for a fourth "
+              "straight month."),
 ]
 
 # Mid-size illustrated cards, numbers 4 to 15
