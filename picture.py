@@ -89,29 +89,56 @@ def scene_storm(draw, box):
 
 
 def scene_interview(draw, box):
+    # A Kyiv press conference: flag banners on the backdrop, a speaker
+    # behind a podium with two gooseneck microphones, the quoted word
+    # carried on the podium's name plate, and a broadcast lower-third.
     x0, y0, x1, y1 = box
-    draw.rectangle(box, fill=(30, 44, 84))
-    draw.rectangle([x0, y1 - 18, x1, y1], fill=(178, 32, 40))
-    draw.text((x0 + 8, y1 - 15), "BBC  KYIV", font=font(10, bold=True), fill=(255, 255, 255))
-    cx, cy = (x0 + x1) // 2 - 30, (y0 + y1) // 2
-    draw.ellipse([cx - 13, cy - 24, cx + 13, cy + 2], fill=(232, 190, 150))  # head
-    draw.polygon([(cx - 20, y1 - 18), (cx + 20, y1 - 18), (cx + 10, cy + 2),
-                  (cx - 10, cy + 2)], fill=(24, 28, 40))  # shoulders
-    bx = x0 + (x1 - x0) // 2 + 6  # speech bubble with the quoted word
-    draw.rounded_rectangle([bx, y0 + 8, bx + 86, y0 + 30], 6, fill=(246, 214, 92))
-    draw.text((bx + 8, y0 + 13), '"friend"', font=font(12, bold=True, italic=True), fill=(40, 36, 20))
+    draw.rectangle(box, fill=(28, 42, 82))
+    draw.rectangle([x0 + 5, y0 + 5, x1 - 5, y1 - 17], fill=(36, 54, 98))
+    for gy in range(y0 + 16, y1 - 20, 12):  # backdrop panel seams
+        draw.line([x0 + 6, gy, x1 - 6, gy], fill=(44, 64, 110), width=1)
+    podium_top, podium_bot = y1 - 26, y1 - 12
+    for bx in (x0 + 8, x1 - 22):  # blue-over-yellow flag banners
+        draw.rectangle([bx, y0 + 7, bx + 14, (y0 + 7 + podium_top) // 2], fill=(0, 91, 172))
+        draw.rectangle([bx, (y0 + 7 + podium_top) // 2, bx + 14, podium_top], fill=(255, 213, 0))
+    cx = (x0 + x1) // 2
+    draw.ellipse([cx - 11, y0 + 7, cx + 11, y0 + 29], fill=(232, 190, 150))  # head
+    draw.arc([cx - 11, y0 + 5, cx + 11, y0 + 20], 180, 360, fill=(70, 54, 40), width=3)
+    draw.polygon([(cx - 20, podium_top + 2), (cx + 20, podium_top + 2),
+                  (cx + 10, y0 + 27), (cx - 10, y0 + 27)], fill=(22, 26, 38))  # shoulders
+    draw.polygon([(cx - 4, y0 + 27), (cx + 4, y0 + 27), (cx, podium_top + 2)], fill=(235, 236, 240))
+    draw.polygon([(cx - 32, podium_bot), (cx + 32, podium_bot),
+                  (cx + 23, podium_top), (cx - 23, podium_top)], fill=(66, 48, 32))  # podium
+    draw.line([cx - 23, podium_top, cx + 23, podium_top], fill=(120, 92, 58), width=2)
+    for sx in (-1, 1):  # gooseneck microphones flanking the speaker
+        draw.line([cx + sx * 16, podium_top, cx + sx * 15, y0 + 29], fill=(15, 15, 18), width=2)
+        mx = cx + sx * 15
+        draw.ellipse([mx - 4, y0 + 22, mx + 4, y0 + 30], fill=(18, 18, 22))
+        draw.line([mx - 4, y0 + 26, mx + 4, y0 + 26], fill=(150, 152, 158), width=1)
+    draw.rounded_rectangle([cx - 26, podium_top + 3, cx + 26, podium_bot - 1], 3,
+                           fill=(246, 214, 92))  # name plate with the quoted word
+    plate = '"friend"'
+    pf = font(9, bold=True, italic=True)
+    tw = draw.textlength(plate, font=pf)
+    draw.text((cx - tw / 2, podium_top + 3), plate, font=pf, fill=(40, 36, 20))
+    draw.rectangle([x0, y1 - 12, x1, y1], fill=(178, 32, 40))  # lower-third bar
+    draw.text((x0 + 8, y1 - 10), "BBC  KYIV", font=font(9, bold=True), fill=(255, 255, 255))
 
 
 def scene_tariff(draw, box):
     x0, y0, x1, y1 = box
     draw.rectangle(box, fill=(238, 240, 244))
     base = y1 - 12
-    heights = [22, 34, 28, 46, 62]
+    heights = [18, 27, 22, 37, 50]
     for i, hgt in enumerate(heights):
         x = x0 + 16 + i * 30
         colour = (178, 32, 40) if i == len(heights) - 1 else (52, 92, 156)
         draw.rectangle([x, base - hgt, x + 20, base], fill=colour)
-    draw.text((x1 - 30, y0 + 4), "%", font=font(20, bold=True), fill=(178, 32, 40))
+    draw.line([x0 + 10, y0 + 14, x0 + 10, base], fill=(150, 154, 162), width=1)  # y axis
+    last_x = x0 + 16 + (len(heights) - 1) * 30  # unit label inside the final bar
+    pf = font(11, bold=True)
+    tw = draw.textlength("%", font=pf)
+    draw.text((last_x + 10 - tw / 2, base - heights[-1] + 3), "%", font=pf, fill=(255, 255, 255))
     draw.line([x0 + 8, base, x1 - 8, base], fill=INK, width=2)
 
 
